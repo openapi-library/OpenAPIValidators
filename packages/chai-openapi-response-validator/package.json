@@ -1,6 +1,6 @@
 {
   "name": "@ehuelsmann/chai-openapi-response-validator",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Use Chai to assert that HTTP responses satisfy an OpenAPI spec",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -64,7 +64,7 @@
     "dist"
   ],
   "devDependencies": {
-    "@ehuelsmann/common-test-resources": "^0.20.0",
+    "@ehuelsmann/common-test-resources": "^0.21.0",
     "@types/mocha": "^10.0.10",
     "@types/supertest": "^7.2.1",
     "axios": "^1.23.0",
@@ -84,7 +84,7 @@
     "tsup": "^9.0.0"
   },
   "dependencies": {
-    "@ehuelsmann/openapi-validator": "^0.20.0",
+    "@ehuelsmann/openapi-validator": "^0.21.0",
     "@types/chai": "^5.2.3"
   }
 }

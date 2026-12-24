@@ -1,6 +1,6 @@
 {
   "name": "@ehuelsmann/common-test-resources",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "private": true,
   "type": "commonjs",
   "main": "./dist/index.js",

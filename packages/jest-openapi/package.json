@@ -1,6 +1,6 @@
 {
   "name": "@ehuelsmann/jest-openapi",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Jest matchers for asserting that HTTP responses satisfy an OpenAPI spec",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -60,7 +60,7 @@
     "dist"
   ],
   "devDependencies": {
-    "@ehuelsmann/common-test-resources": "^0.20.0",
+    "@ehuelsmann/common-test-resources": "^0.21.0",
     "@types/jest": "^30.0.0",
     "@types/supertest": "^7.2.1",
     "axios": "^1.23.0",
@@ -75,7 +75,7 @@
     "tsup": "^9.0.0"
   },
   "dependencies": {
-    "@ehuelsmann/openapi-validator": "^0.20.0",
+    "@ehuelsmann/openapi-validator": "^0.21.0",
     "jest-matcher-utils": "^30.5.2"
   }
 }
