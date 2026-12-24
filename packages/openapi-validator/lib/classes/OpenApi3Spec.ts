@@ -78,8 +78,7 @@ export default class OpenApi3Spec extends AbstractOpenApiSpec {
       '#/components/responses/',
     )[1]!;
     return this.spec.components?.responses?.[nameOfResponseDefinition] as
-      | ResponseObjectWithSchema
-      | undefined;
+      ResponseObjectWithSchema | undefined;
   }
 
   getComponentDefinitionsProperty(): {

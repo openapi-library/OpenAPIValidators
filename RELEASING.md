@@ -1,4 +1,3 @@
-
 # Release procedure
 
 This file documents the steps to execute to release from this repository.
@@ -17,7 +16,6 @@ This file documents the steps to execute to release from this repository.
    `git push origin release-v<version v<version>`
 8. Open a PR against `ehuelsmann/OpenAPIValidators`
 9. Merge PR when testing completes successfully
-
 
 A variant of the above, when using docker locally to run the latest NodeJS:
 

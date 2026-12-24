@@ -62,7 +62,7 @@ git checkout -b <topic-branch-name>
 
 ### 4. Test that your code works
 
-Before running any commands, ensure you have [Corepack](https://yarnpkg.com/corepack) enabled so the pinned Yarn version is used automatically:
+Use Node.js 22.24.0 or newer in the 22.x series, 24.15.0 or newer in the 24.x series, or Node.js 26 or newer. Before running any commands, ensure you have [Corepack](https://yarnpkg.com/corepack) enabled so the pinned Yarn version is used automatically:
 
 ```bash
 corepack enable

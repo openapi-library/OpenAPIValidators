@@ -45,8 +45,7 @@ export default class OpenApi2Spec extends AbstractOpenApiSpec {
   ): ResponseObjectWithSchema | undefined {
     const nameOfResponseDefinition = referenceString.split('#/responses/')[1]!;
     return this.spec.responses?.[nameOfResponseDefinition] as
-      | ResponseObjectWithSchema
-      | undefined;
+      ResponseObjectWithSchema | undefined;
   }
 
   getComponentDefinitionsProperty(): {
