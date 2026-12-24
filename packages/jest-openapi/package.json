@@ -64,7 +64,7 @@
     "@types/jest": "^30.0.0",
     "@types/supertest": "^7.2.1",
     "axios": "^1.22.0",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-jest": "^29.17.2",
     "express": "^5.3.0",
     "fs-extra": "^11.4.1",
