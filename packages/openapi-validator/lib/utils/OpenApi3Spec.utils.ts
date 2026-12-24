@@ -21,7 +21,7 @@ const getPossibleValuesOfServerVariable = ({
   default: defaultValue,
   enum: enumMembers,
 }: OpenAPIV3.ServerVariableObject): string[] =>
-  enumMembers ? unique([defaultValue].concat(enumMembers)) : [defaultValue];
+  unique([defaultValue, ...(enumMembers ?? [])].map(String));
 
 const mapServerVariablesToPossibleValues = (
   serverVariables: NonNullable<ServerVariables>,
