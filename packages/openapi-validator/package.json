@@ -1,20 +1,37 @@
 {
-  "name": "openapi-validator",
-  "version": "0.14.2",
+  "name": "@ehuelsmann/openapi-validator",
+  "version": "0.21.0",
   "description": "Common code for jest-openapi and Chai OpenAPI Response Validator",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
   "scripts": {
     "clean": "rimraf dist",
     "format": "prettier --write . --ignore-path ../../.prettierignore",
     "lint": "tsc --noEmit && eslint .",
     "lint:fix": "yarn lint --fix",
-    "build": "tsc",
-    "test": "echo",
-    "test:ci": "echo",
+    "build": "tsup && tsc -p tsconfig.json",
+    "test": "yarn build && node --test test/**/*.node-test.mjs",
+    "test:ci": "yarn test",
     "prepack": "yarn build"
   },
-  "repository": "https://github.com/openapi-library/OpenAPIValidators/tree/master/packages/openapi-validator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ehuelsmann/OpenAPIValidators.git#master",
+    "directory": "packages/openapi-validator"
+  },
   "author": "OpenApiChai <openapichai@gmail.com>",
   "contributors": [
     "rwalle61 <richard.lh.waller@gmail.com>",
@@ -24,34 +41,43 @@
   "keywords": [
     "jest",
     "chai",
+    "vitest",
+    "mocha",
+    "ava",
+    "jasmine",
+    "framework-agnostic",
+    "test-framework-agnostic",
     "openapi",
     "testing",
     "response",
     "validate"
   ],
   "bugs": {
-    "url": "https://github.com/openapi-library/OpenAPIValidators/issues"
+    "url": "https://github.com/ehuelsmann/OpenAPIValidators/issues"
   },
-  "homepage": "https://github.com/openapi-library/OpenAPIValidators#openapi-validators",
+  "homepage": "https://github.com/ehuelsmann/OpenAPIValidators#openapi-validators",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist"
   ],
   "dependencies": {
-    "@types/request": "^2.48.7",
-    "@types/superagent": "^4.1.12",
-    "axios": "^0.21.1",
+    "@types/superagent": "^8.1.11",
+    "axios": "^1.23.0",
     "combos": "^0.2.0",
-    "fs-extra": "^9.0.0",
-    "js-yaml": "^4.0.0",
-    "openapi-response-validator": "^9.2.0",
-    "openapi-schema-validator": "^9.2.0",
+    "fs-extra": "^11.4.1",
+    "js-yaml": "^5.6.1",
+    "openapi-response-validator": "^13.1.1",
+    "openapi-schema-validator": "^13.1.1",
     "path-parser": "^6.1.0",
     "typeof": "^1.0.0"
   },
   "devDependencies": {
-    "@types/fs-extra": "^9.0.12",
-    "@types/js-yaml": "^4.0.3",
-    "@types/typeof": "^1.0.0",
-    "openapi-types": "^9.2.0"
+    "@types/fs-extra": "^11.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/typeof": "^1.0.2",
+    "openapi-types": "^13.1.1",
+    "tsup": "^9.0.0"
   }
 }

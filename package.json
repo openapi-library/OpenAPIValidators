@@ -5,44 +5,49 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=10.0.0"
+    "node": "^22.24.0 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "postinstall": "patch-package",
-    "patch-packages": "yarn patch-package openapi-response-validator",
-    "clean": "yarn workspaces run clean && rimraf packages/.nyc_output && rimraf packages/coverage",
+    "clean": "yarn workspaces foreach -A run clean && rimraf packages/.nyc_output && rimraf packages/coverage",
     "format": "prettier --write . --ignore-path .prettierignore",
-    "lint": "yarn workspaces run lint",
-    "build": "yarn workspaces run build",
-    "test": "yarn workspaces run test",
-    "test:ci": "yarn workspaces run test:ci",
-    "lerna:version:preview": "yarn lerna:version --no-git-tag-version",
-    "lerna:version": "lerna version -m \"chore(release): %s\" --conventional-commits --no-changelog",
-    "lerna:publish": "lerna publish -m \"chore(release): %s\" --conventional-commits --no-changelog"
+    "lint": "yarn workspaces foreach -A run lint",
+    "build": "yarn workspaces foreach -A run build",
+    "test": "yarn workspaces foreach -A run test",
+    "test:ci": "yarn workspaces foreach -A run test:ci",
+    "version:bump": "node scripts/bump-version.mjs"
+  },
+  "resolutions": {
+    "openapi-types": "^13.1.1",
+    "serialize-javascript": "^7.1.6",
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
-    "@types/express": "^4.17.13",
-    "@typescript-eslint/eslint-plugin": "^4.33.0",
-    "@typescript-eslint/parser": "^4.33.0",
-    "eslint": "^7.11.0",
-    "eslint-config-airbnb-base": "^14.2.1",
-    "eslint-config-airbnb-typescript": "^14.0.1",
-    "eslint-config-prettier": "^6.12.0",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-jest": "^24.1.0",
-    "eslint-plugin-mocha": "^8.0.0",
-    "express": "^4.17.1",
-    "husky": "^4.3.0",
-    "lerna": "^4.0.0",
-    "patch-package": "^6.4.7",
-    "postinstall-postinstall": "^2.1.0",
-    "prettier": "^2.4.1",
-    "rimraf": "^3.0.2",
-    "typescript": "^4.4.3"
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-airbnb-typescript": "^18.0.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-chai-friendly": "^1.2.1",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jest": "^29.18.3",
+    "eslint-plugin-mocha": "^12.0.2",
+    "express": "^5.3.0",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.6",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
   "husky": {
     "hooks": {
       "pre-commit": "yarn test:ci"
     }
-  }
+  },
+  "packageManager": "yarn@4.13.0+sha512.5c20ba010c99815433e5c8453112165e673f1c7948d8d2b267f4b5e52097538658388ebc9f9580656d9b75c5cc996f990f611f99304a2197d4c56d21eea370e7"
 }

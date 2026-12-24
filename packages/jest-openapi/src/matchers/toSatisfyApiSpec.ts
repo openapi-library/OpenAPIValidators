@@ -13,7 +13,7 @@ import {
   OpenApiSpec,
   RawResponse,
   ValidationError,
-} from 'openapi-validator';
+} from '@ehuelsmann/openapi-validator';
 import { joinWithNewLines, stringify } from '../utils';
 
 export default function (
@@ -29,8 +29,8 @@ export default function (
   const matcherHintOptions: MatcherHintOptions = {
     comment:
       "Matches 'received' to a response defined in your API spec, then validates 'received' against it",
-    isNot: this.isNot,
-    promise: this.promise,
+    ...(this.isNot !== undefined && { isNot: this.isNot }),
+    ...(this.promise !== undefined && { promise: this.promise }),
   };
   const hint = matcherHint(
     'toSatisfyApiSpec',
@@ -141,7 +141,6 @@ function getExpectReceivedToSatisfyApiSpecMsg(
 
   if (validationError.code === ErrorCode.StatusNotFound) {
     const expectedResponseOperation =
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       openApiSpec.findExpectedResponseOperation(req)!;
     const expectedResponseStatuses = Object.keys(
       expectedResponseOperation.responses,

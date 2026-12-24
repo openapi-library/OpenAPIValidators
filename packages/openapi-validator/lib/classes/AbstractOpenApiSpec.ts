@@ -1,4 +1,6 @@
-import OpenAPIResponseValidator from 'openapi-response-validator';
+import OpenAPIResponseValidatorModule, {
+  type OpenAPIResponseValidatorArgs,
+} from 'openapi-response-validator';
 import type { OpenAPIV2, OpenAPIV3, OpenAPIV3_1 } from 'openapi-types';
 import { getPathname } from '../utils/common.utils';
 import type { ActualRequest, ActualResponse } from './AbstractResponse';
@@ -11,6 +13,13 @@ type Operation = OpenAPIV2.OperationObject | OpenAPIV3.OperationObject;
 type HttpMethods = OpenAPIV2.HttpMethods;
 
 type PathItemObject = OpenAPIV2.PathItemObject | OpenAPIV3.PathItemObject;
+
+const OpenAPIResponseValidator =
+  (
+    OpenAPIResponseValidatorModule as unknown as {
+      default?: typeof OpenAPIResponseValidatorModule;
+    }
+  ).default ?? OpenAPIResponseValidatorModule;
 
 export type ResponseObjectWithSchema =
   | (OpenAPIV2.ResponseObject & { schema: OpenAPIV2.Schema })
@@ -55,7 +64,6 @@ export default abstract class OpenApiSpec {
   }
 
   getPathItem(openApiPath: string): PathItemObject {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return this.pathsObject()[openApiPath]!;
   }
 
@@ -136,11 +144,10 @@ export default abstract class OpenApiSpec {
       throw error;
     }
     const validator = new OpenAPIResponseValidator({
-      responses: expectedResponse,
+      responses: expectedResponse as OpenAPIResponseValidatorArgs['responses'],
       ...this.getComponentDefinitionsProperty(),
-    });
+    } as OpenAPIResponseValidatorArgs);
 
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const expectedResStatus = Object.keys(expectedResponse)[0]!;
     const validationError = validator.validateResponse(
       expectedResStatus,
@@ -149,8 +156,11 @@ export default abstract class OpenApiSpec {
     return validationError
       ? new ValidationError(
           ErrorCode.InvalidBody,
-          validationError.errors
-            .map(({ path, message }) => `${path} ${message}`)
+          validationError
+            .errors!.map(
+              ({ path, message }: { path?: string; message: string }) =>
+                `${path} ${message}`,
+            )
             .join(', '),
         )
       : null;
@@ -171,12 +181,21 @@ export default abstract class OpenApiSpec {
     const mockResStatus = '200';
     const mockExpectedResponse = { [mockResStatus]: { schema } };
     const validator = new OpenAPIResponseValidator({
-      responses: mockExpectedResponse,
+      responses:
+        mockExpectedResponse as OpenAPIResponseValidatorArgs['responses'],
       ...this.getComponentDefinitionsProperty(),
-      errorTransformer: ({ path, message }) => ({
-        message: `${path.replace('response', 'object')} ${message}`,
+
+      errorTransformer: ({
+        path,
+        message,
+      }: {
+        path?: string;
+        message: string;
+        errorCode: string;
+      }) => ({
+        message: `${path!.replace('response', 'object')} ${message}`,
       }),
-    });
+    } as OpenAPIResponseValidatorArgs);
     const validationError = validator.validateResponse(
       mockResStatus,
       actualObject,
@@ -184,7 +203,9 @@ export default abstract class OpenApiSpec {
     return validationError
       ? new ValidationError(
           ErrorCode.InvalidObject,
-          validationError.errors.map((error) => error.message).join(', '),
+          validationError
+            .errors!.map((error: { message: string }) => error.message)
+            .join(', '),
         )
       : null;
   }

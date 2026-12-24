@@ -1,23 +1,19 @@
 import { stringify } from '../utils/common.utils';
 import type { RawAxiosResponse } from './AxiosResponse';
-import type { RawRequestPromiseResponse } from './RequestPromiseResponse';
 import type { RawSuperAgentResponse } from './SuperAgentResponse';
 
-export type RawResponse =
-  | RawAxiosResponse
-  | RawSuperAgentResponse
-  | RawRequestPromiseResponse;
+export type RawResponse = RawAxiosResponse | RawSuperAgentResponse;
 
 export default abstract class AbstractResponse {
-  public declare status: number;
+  declare public status: number;
 
-  public declare req: { method: string; path: string };
+  declare public req: { method: string; path: string };
 
   public abstract getBodyForValidation(): unknown;
 
   protected body: unknown;
 
-  protected declare bodyHasNoContent: boolean;
+  declare protected bodyHasNoContent: boolean;
 
   constructor(protected res: RawResponse) {}
 

@@ -1,14 +1,15 @@
-import chai from 'chai';
 import path from 'path';
-
+import * as chai from 'chai';
 import {
+  resolveCommonTestResource,
   joinWithNewLines,
   str,
-} from '../../../../../commonTestResources/utils';
+} from '@ehuelsmann/common-test-resources/utils';
+
 import chaiResponseValidator from '../../..';
 
-const openApiSpecsDir = path.resolve(
-  '../../commonTestResources/exampleOpenApiFiles/valid/satisfySchemaInApiSpec',
+const openApiSpecsDir = resolveCommonTestResource(
+  'exampleOpenApiFiles/valid/satisfySchemaInApiSpec',
 );
 const openApiSpecs = [
   {
@@ -278,6 +279,7 @@ openApiSpecs.forEach((spec) => {
       });
 
       if (openApiVersion === 3) {
+        // eslint-disable-next-line mocha/no-conditional-tests -- These schemas exist only in OpenAPI 3.
         describe('satisfy anyOf 2 schemas', () => {
           const schemaName = 'SchemaUsingAnyOf';
 
@@ -316,6 +318,7 @@ openApiSpecs.forEach((spec) => {
           });
         });
 
+        // eslint-disable-next-line mocha/no-conditional-tests -- These schemas exist only in OpenAPI 3.
         describe('satisfy oneOf 2 schemas', () => {
           const schemaName = 'SchemaUsingOneOf';
 

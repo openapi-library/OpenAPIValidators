@@ -1,14 +1,16 @@
-# jest-openapi
+# @ehuelsmann/jest-openapi
 
-[![downloads](https://img.shields.io/npm/dm/jest-openapi)](https://www.npmjs.com/package/jest-openapi)
-[![npm](https://img.shields.io/npm/v/jest-openapi.svg)](https://www.npmjs.com/package/jest-openapi)
-![build status](https://github.com/openapi-library/OpenAPIValidators/actions/workflows/ci.yml/badge.svg)
+[![downloads](https://img.shields.io/npm/dm/@ehuelsmann%2Fjest-openapi)](https://www.npmjs.com/package/@ehuelsmann/jest-openapi)
+[![npm](https://img.shields.io/npm/v/@ehuelsmann%2Fjest-openapi.svg)](https://www.npmjs.com/package/@ehuelsmann/jest-openapi)
+![build status](https://github.com/ehuelsmann/OpenAPIValidators/actions/workflows/ci.yml/badge.svg)
 ![style](https://img.shields.io/badge/code%20style-airbnb-ff5a5f.svg)
-[![codecov](https://codecov.io/gh/openapi-library/OpenAPIValidators/branch/master/graph/badge.svg)](https://codecov.io/gh/openapi-library/OpenAPIValidators)
-[![included](https://badgen.net/npm/types/jest-openapi)](https://github.com/openapi-library/OpenAPIValidators/blob/master/packages/jest-openapi/src/index.ts)
-[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/openapi-library/OpenAPIValidators/blob/master/CONTRIBUTING.md)
+[![codecov](https://codecov.io/gh/ehuelsmann/OpenAPIValidators/branch/master/graph/badge.svg)](https://codecov.io/gh/ehuelsmann/OpenAPIValidators)
+[![included](https://badgen.net/npm/types/@ehuelsmann%2Fjest-openapi)](https://github.com/ehuelsmann/OpenAPIValidators/blob/master/packages/jest-openapi/src/index.ts)
+[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/ehuelsmann/OpenAPIValidators/blob/master/CONTRIBUTING.md)
 
 Additional Jest matchers for asserting that HTTP responses satisfy an OpenAPI spec.
+
+**Note** This project is a fork from the [openapi-library](https://github.com/openapi-library) project because that project is not maintained at the moment. This project contains updates and security fixes, but ideally will be merged back into that project, as soon as it's maintained again.
 
 ## Problem 😕
 
@@ -27,39 +29,41 @@ Features:
 - Supports OpenAPI specs in YAML and JSON formats
 - Supports `$ref` in response definitions (i.e. `$ref: '#/definitions/ComponentType/ComponentName'`)
 - Informs you if your OpenAPI spec is invalid
-- Supports responses from `axios`, `request-promise`, `supertest`, `superagent`, and `chai-http`
-- Use in [Jest](#usage), or use our [sister package](https://github.com/openapi-library/OpenAPIValidators/tree/master/packages/chai-openapi-response-validator#readme) for Mocha and other test runners that support Chai
+- Supports responses from `axios`, `supertest`, `superagent`, and `chai-http`
+- Use in [Jest](#usage), or use our [sister package](https://github.com/ehuelsmann/OpenAPIValidators/tree/master/packages/chai-openapi-response-validator#readme) for Mocha and other test runners that support Chai
 
 ## Contributing ✨
 
-If you've come here to help contribute - thanks! Take a look at the [contributing](https://github.com/openapi-library/OpenAPIValidators/blob/master/CONTRIBUTING.md) docs to get started.
+If you've come here to help contribute - thanks! Take a look at the [contributing](https://github.com/ehuelsmann/OpenAPIValidators/blob/master/CONTRIBUTING.md) docs to get started.
 
 ## Installation
 
 [npm](http://npmjs.org)
 
 ```bash
-npm install --save-dev jest-openapi
+npm install --save-dev @ehuelsmann/jest-openapi
 ```
 
 [yarn](https://yarnpkg.com/)
 
 ```bash
-yarn add --dev jest-openapi
+yarn add --dev @ehuelsmann/jest-openapi
 ```
 
 ## Importing
 
-ES6 / TypeScript
+This package ships with both **ESM** (preferred) and **CommonJS** builds, so it works in any environment.
+
+ESM / TypeScript
 
 ```typescript
-import jestOpenAPI from 'jest-openapi';
+import jestOpenAPI from '@ehuelsmann/jest-openapi';
 ```
 
 CommonJS / JavaScript
 
 ```javascript
-const jestOpenAPI = require('jest-openapi').default;
+const jestOpenAPI = require('@ehuelsmann/jest-openapi').default;
 ```
 
 ## Usage
@@ -70,7 +74,7 @@ const jestOpenAPI = require('jest-openapi').default;
 
 ```javascript
 // Import this plugin
-import jestOpenAPI from 'jest-openapi';
+import jestOpenAPI from '@ehuelsmann/jest-openapi';
 
 // Load an OpenAPI file (YAML or JSON) into this plugin
 jestOpenAPI('path/to/openapi.yml');
@@ -180,7 +184,7 @@ The '200' response defined for endpoint 'GET /example/endpoint' in API spec: {
 
 ```javascript
 // Import this plugin and the function you want to test
-import jestOpenAPI from 'jest-openapi';
+import jestOpenAPI from '@ehuelsmann/jest-openapi';
 import { functionToTest } from 'path/to/your/code';
 
 // Load an OpenAPI file (YAML or JSON) into this plugin
@@ -210,7 +214,7 @@ paths:
           description: Response body should be an ExampleSchemaObject
           content:
             application/json:
-              schema: 
+              schema:
                 $ref: '#/components/schemas/ExampleSchemaObject'
 components:
   schemas:
@@ -289,7 +293,7 @@ The 'ExampleSchemaObject' schema in API spec: {
 
 ```javascript
 // Import this plugin
-import jestOpenAPI from 'jest-openapi';
+import jestOpenAPI from '@ehuelsmann/jest-openapi';
 
 // Get an object representing your OpenAPI spec
 const openApiSpec = {
@@ -339,7 +343,7 @@ describe('GET /example/endpoint', () => {
 
 ```javascript
 // Import this plugin and an HTTP client (e.g. axios)
-import jestOpenAPI from 'jest-openapi';
+import jestOpenAPI from '@ehuelsmann/jest-openapi';
 import axios from 'axios';
 
 // Write your test

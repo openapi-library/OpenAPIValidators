@@ -6,8 +6,8 @@ import {
   OpenApi3Spec,
   OpenApiSpec,
   ValidationError,
-} from 'openapi-validator';
-import { joinWithNewLines, stringify } from '../utils';
+} from '@ehuelsmann/openapi-validator';
+import { joinWithNewLines, stringify } from '../utils.js';
 
 export default function (
   chai: Chai.ChaiStatic,
@@ -15,26 +15,29 @@ export default function (
 ): void {
   const { Assertion } = chai;
 
-  Assertion.addProperty('satisfyApiSpec', function () {
-    const actualResponse = makeResponse(this._obj); // eslint-disable-line no-underscore-dangle
+  Assertion.addProperty(
+    'satisfyApiSpec',
+    function (this: Chai.AssertionStatic) {
+      const actualResponse = makeResponse(this._obj); // eslint-disable-line no-underscore-dangle
 
-    const validationError = openApiSpec.validateResponse(actualResponse);
-    const pass = !validationError;
-    this.assert(
-      pass,
-      pass
-        ? ''
-        : getExpectedResToSatisfyApiSpecMsg(
-            actualResponse,
-            openApiSpec,
-            validationError,
-          ),
-      pass
-        ? getExpectedResNotToSatisfyApiSpecMsg(actualResponse, openApiSpec)
-        : '',
-      null,
-    );
-  });
+      const validationError = openApiSpec.validateResponse(actualResponse);
+      const pass = !validationError;
+      this.assert(
+        pass,
+        pass
+          ? ''
+          : getExpectedResToSatisfyApiSpecMsg(
+              actualResponse,
+              openApiSpec,
+              validationError,
+            ),
+        pass
+          ? getExpectedResNotToSatisfyApiSpecMsg(actualResponse, openApiSpec)
+          : '',
+        null,
+      );
+    },
+  );
 }
 
 function getExpectedResToSatisfyApiSpecMsg(
@@ -119,7 +122,6 @@ function getExpectedResToSatisfyApiSpecMsg(
 
   if (validationError.code === ErrorCode.StatusNotFound) {
     const expectedResponseOperation =
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       openApiSpec.findExpectedResponseOperation(req)!;
     const expectedResponseStatuses = Object.keys(
       expectedResponseOperation.responses,

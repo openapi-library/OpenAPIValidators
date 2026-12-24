@@ -21,7 +21,7 @@ const getPossibleValuesOfServerVariable = ({
   default: defaultValue,
   enum: enumMembers,
 }: OpenAPIV3.ServerVariableObject): string[] =>
-  enumMembers ? unique([defaultValue].concat(enumMembers)) : [defaultValue];
+  unique([defaultValue, ...(enumMembers ?? [])].map(String));
 
 const mapServerVariablesToPossibleValues = (
   serverVariables: NonNullable<ServerVariables>,
@@ -88,7 +88,6 @@ export const getMatchingServerUrlsAndServerBasePaths = (
     }))
     .filter(({ possibleBasePaths }) => possibleBasePaths.some(matchesPathname))
     .map(({ templatedUrl, possibleBasePaths }) => {
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
       const matchingBasePath = possibleBasePaths.find(matchesPathname)!;
       return {
         concreteUrl: templatedUrl.replace(

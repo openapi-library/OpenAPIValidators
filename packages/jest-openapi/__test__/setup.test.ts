@@ -1,4 +1,4 @@
-import path from 'path';
+import { resolveCommonTestResource } from '@ehuelsmann/common-test-resources/utils';
 import fs from 'fs-extra';
 
 import jestOpenAPI from '..';
@@ -37,8 +37,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
 
   describe('object representing a valid OpenAPI spec', () => {
     it("successfully extends jest's `expect`", () => {
-      const pathToApiSpec = path.resolve(
-        '../../commonTestResources/exampleOpenApiFiles/valid/openapi3.json',
+      const pathToApiSpec = resolveCommonTestResource(
+        'exampleOpenApiFiles/valid/openapi3.json',
       );
       const apiSpec = fs.readJSONSync(pathToApiSpec);
       expect(() => jestOpenAPI(apiSpec)).not.toThrow();
@@ -65,8 +65,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
 
   describe('absolute path to a file that is neither YAML nor JSON', () => {
     it('throws an error', () => {
-      const pathToApiSpec = path.resolve(
-        '../../commonTestResources/exampleOpenApiFiles/invalid/fileFormat/neitherYamlNorJson.js',
+      const pathToApiSpec = resolveCommonTestResource(
+        'exampleOpenApiFiles/invalid/fileFormat/neitherYamlNorJson.js',
       );
       const func = () => jestOpenAPI(pathToApiSpec);
       expect(func).toThrow(`${invalidArgErrorMessage}Invalid YAML or JSON:\n`);
@@ -76,19 +76,19 @@ describe('jestOpenAPI(filepathOrObject)', () => {
   describe('absolute path to an invalid OpenAPI file', () => {
     describe('YAML file that is empty', () => {
       it('throws an error', () => {
-        const pathToApiSpec = path.resolve(
-          '../../commonTestResources/exampleOpenApiFiles/invalid/fileFormat/emptyYaml.yml',
+        const pathToApiSpec = resolveCommonTestResource(
+          'exampleOpenApiFiles/invalid/fileFormat/emptyYaml.yml',
         );
         const func = () => jestOpenAPI(pathToApiSpec);
         expect(func).toThrow(
-          "Invalid OpenAPI spec: Cannot read property 'swagger' of undefined",
+          `${invalidArgErrorMessage}Invalid YAML or JSON:\nexpected a document, but the input is empty`,
         );
       });
     });
     describe('YAML file that is invalid YAML', () => {
       it('throws an error', () => {
-        const pathToApiSpec = path.resolve(
-          '../../commonTestResources/exampleOpenApiFiles/invalid/fileFormat/invalidYamlFormat.yml',
+        const pathToApiSpec = resolveCommonTestResource(
+          'exampleOpenApiFiles/invalid/fileFormat/invalidYamlFormat.yml',
         );
         const func = () => jestOpenAPI(pathToApiSpec);
         expect(func).toThrow(
@@ -98,8 +98,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
     });
     describe('JSON file that is invalid JSON', () => {
       it('throws an error', () => {
-        const pathToApiSpec = path.resolve(
-          '../../commonTestResources/exampleOpenApiFiles/invalid/fileFormat/invalidJsonFormat.json',
+        const pathToApiSpec = resolveCommonTestResource(
+          'exampleOpenApiFiles/invalid/fileFormat/invalidJsonFormat.json',
         );
         const func = () => jestOpenAPI(pathToApiSpec);
         expect(func).toThrow(
@@ -109,8 +109,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
     });
     describe('YAML file that is invalid OpenAPI 3', () => {
       it('throws an error', () => {
-        const pathToApiSpec = path.resolve(
-          '../../commonTestResources/exampleOpenApiFiles/invalid/openApi/openApi3.yml',
+        const pathToApiSpec = resolveCommonTestResource(
+          'exampleOpenApiFiles/invalid/openApi/openApi3.yml',
         );
         const func = () => jestOpenAPI(pathToApiSpec);
         expect(func).toThrow('Invalid OpenAPI spec:');
@@ -118,8 +118,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
     });
     describe('JSON file that is invalid OpenAPI 2', () => {
       it('throws an error', () => {
-        const pathToApiSpec = path.resolve(
-          '../../commonTestResources/exampleOpenApiFiles/invalid/openApi/openApi2.json',
+        const pathToApiSpec = resolveCommonTestResource(
+          'exampleOpenApiFiles/invalid/openApi/openApi2.json',
         );
         const func = () => jestOpenAPI(pathToApiSpec);
         expect(func).toThrow('Invalid OpenAPI spec:');
@@ -129,8 +129,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
 
   describe('absolute path to a valid OpenAPI YAML file', () => {
     it("successfully extends jest's `expect`", () => {
-      const pathToApiSpec = path.resolve(
-        '../../commonTestResources/exampleOpenApiFiles/valid/openapi3.yml',
+      const pathToApiSpec = resolveCommonTestResource(
+        'exampleOpenApiFiles/valid/openapi3.yml',
       );
       expect(() => jestOpenAPI(pathToApiSpec)).not.toThrow();
     });
@@ -138,8 +138,8 @@ describe('jestOpenAPI(filepathOrObject)', () => {
 
   describe('absolute path to a valid OpenAPI JSON file', () => {
     it("successfully extends jest's `expect`", () => {
-      const pathToApiSpec = path.resolve(
-        '../../commonTestResources/exampleOpenApiFiles/valid/openapi3.json',
+      const pathToApiSpec = resolveCommonTestResource(
+        'exampleOpenApiFiles/valid/openapi3.json',
       );
       expect(() => jestOpenAPI(pathToApiSpec)).not.toThrow();
     });
