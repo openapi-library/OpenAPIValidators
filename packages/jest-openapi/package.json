@@ -63,7 +63,7 @@
     "@ehuelsmann/common-test-resources": "^0.20.0",
     "@types/jest": "^30.0.0",
     "@types/supertest": "^7.2.1",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "eslint": "^10.16.0",
     "eslint-plugin-jest": "^29.17.2",
     "express": "^5.3.0",
