@@ -423,8 +423,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ehuelsmann/chai-openapi-response-validator@workspace:packages/chai-openapi-response-validator"
   dependencies:
-    "@ehuelsmann/common-test-resources": "npm:^0.20.0"
-    "@ehuelsmann/openapi-validator": "npm:^0.20.0"
+    "@ehuelsmann/common-test-resources": "npm:^0.21.0"
+    "@ehuelsmann/openapi-validator": "npm:^0.21.0"
     "@types/chai": "npm:^5.2.3"
     "@types/mocha": "npm:^10.0.10"
     "@types/supertest": "npm:^7.2.1"
@@ -446,7 +446,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ehuelsmann/common-test-resources@npm:^0.20.0, @ehuelsmann/common-test-resources@workspace:packages/common-test-resources":
+"@ehuelsmann/common-test-resources@npm:^0.21.0, @ehuelsmann/common-test-resources@workspace:packages/common-test-resources":
   version: 0.0.0-use.local
   resolution: "@ehuelsmann/common-test-resources@workspace:packages/common-test-resources"
   languageName: unknown
@@ -456,8 +456,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ehuelsmann/jest-openapi@workspace:packages/jest-openapi"
   dependencies:
-    "@ehuelsmann/common-test-resources": "npm:^0.20.0"
-    "@ehuelsmann/openapi-validator": "npm:^0.20.0"
+    "@ehuelsmann/common-test-resources": "npm:^0.21.0"
+    "@ehuelsmann/openapi-validator": "npm:^0.21.0"
     "@types/jest": "npm:^30.0.0"
     "@types/supertest": "npm:^7.2.1"
     axios: "npm:^1.23.0"
@@ -474,7 +474,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@ehuelsmann/openapi-validator@npm:^0.20.0, @ehuelsmann/openapi-validator@workspace:packages/openapi-validator":
+"@ehuelsmann/openapi-validator@npm:^0.21.0, @ehuelsmann/openapi-validator@workspace:packages/openapi-validator":
   version: 0.0.0-use.local
   resolution: "@ehuelsmann/openapi-validator@workspace:packages/openapi-validator"
   dependencies:
