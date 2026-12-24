@@ -67,7 +67,7 @@
     "@ehuelsmann/common-test-resources": "^0.20.0",
     "@types/mocha": "^10.0.10",
     "@types/supertest": "^7.2.1",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "chai": "^6.2.2",
     "chai-http": "^5.2.1",
     "eslint": "^10.16.0",
